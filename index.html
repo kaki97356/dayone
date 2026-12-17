@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dayone – Liste d'attente</title>
+<meta name="description" content="Moins d'écran. Plus de moments réels. Inscris-toi pour être prévenu du lancement de Dayone sur iPhone.">
+<meta property="og:title" content="Dayone – Liste d'attente">
+<meta property="og:description" content="Moins d'écran. Plus de moments réels. Sois prévenu du lancement de Dayone sur iPhone.">
+<meta property="og:image" content="hero.jpg">
+<meta name="theme-color" content="#0b0b0e">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="logo.png">
+<style>
+  @font-face { font-family: Satoshi; src: url(polices/Satoshi-Regular.otf); font-weight: 400; font-display: swap; }
+  @font-face { font-family: Satoshi; src: url(polices/Satoshi-Medium.otf); font-weight: 500; font-display: swap; }
+  @font-face { font-family: Satoshi; src: url(polices/Satoshi-Bold.otf); font-weight: 700; font-display: swap; }
+  @font-face { font-family: Satoshi; src: url(polices/Satoshi-Black.otf); font-weight: 900; font-display: swap; }
+
+  :root { --nuit: #120a2e; --carte: #16161b; --trait: rgba(255,255,255,.09); --doux: rgba(255,255,255,.62); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: #0b0b0e; }
+  body {
+    font-family: Satoshi, -apple-system, BlinkMacSystemFont, sans-serif; color: #fff; -webkit-font-smoothing: antialiased;
+    background: linear-gradient(180deg, #23262f 0%, #141418 38%, #0b0b0e 70%) no-repeat; min-height: 100vh;
+  }
+  main { max-width: 440px; margin: 0 auto; padding: 0 22px 40px; text-align: center; }
+
+  .visuel { display: block; width: calc(100% + 44px); margin: 0 -22px; max-width: none;
+            -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%); mask-image: linear-gradient(180deg, #000 72%, transparent 100%); }
+
+  /* Le titre « sticker », comme dans l'app : lettres blanches, gros contour bleu nuit, relief vers le bas. */
+  h1 { margin-top: -6px; font-weight: 900; font-size: 34px; line-height: 1.12; letter-spacing: -.3px;
+       text-shadow:
+         4.5px 0 var(--nuit), -4.5px 0 var(--nuit), 0 4.5px var(--nuit), 0 -4.5px var(--nuit),
+         3.2px 3.2px var(--nuit), -3.2px 3.2px var(--nuit), 3.2px -3.2px var(--nuit), -3.2px -3.2px var(--nuit),
+         4.2px 1.7px var(--nuit), -4.2px 1.7px var(--nuit), 4.2px -1.7px var(--nuit), -4.2px -1.7px var(--nuit),
+         1.7px 4.2px var(--nuit), -1.7px 4.2px var(--nuit), 1.7px -4.2px var(--nuit), -1.7px -4.2px var(--nuit),
+         0 8.5px var(--nuit), 3px 8px var(--nuit), -3px 8px var(--nuit),
+         0 10px 18px rgba(0,0,0,.55); }
+  .sous-titre { margin: 18px auto 0; max-width: 340px; font-size: 17px; line-height: 1.45; color: rgba(255,255,255,.8); }
+
+  .points { margin: 30px 0 0; border: 1px solid var(--trait); border-radius: 20px; background: var(--carte); text-align: left; }
+  .point { display: flex; gap: 14px; align-items: center; padding: 16px 18px; font-size: 15.5px; font-weight: 500; line-height: 1.35; }
+  .point + .point { border-top: 1px solid var(--trait); }
+  .point svg { flex: none; width: 22px; height: 22px; stroke: #fff; opacity: .85; }
+
+  .inscription { margin-top: 34px; }
+  .inscription h2 { font-size: 20px; font-weight: 700; }
+  .inscription p { margin-top: 6px; font-size: 15px; color: var(--doux); }
+  form { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+  input { width: 100%; padding: 17px 20px; font: 500 17px Satoshi, sans-serif; color: #fff; border-radius: 16px;
+          border: 1px solid var(--trait); background: var(--carte); outline: none; -webkit-appearance: none; }
+  input::placeholder { color: rgba(255,255,255,.4); }
+  input:focus { border-color: rgba(255,255,255,.35); }
+  /* Le bouton principal de l'app : pilule blanche, texte noir, épais contour gris. */
+  button { margin: 14px 4px 0; padding: 18px; font: 700 17px Satoshi, sans-serif; color: #000; background: #fff;
+           border: 0; border-radius: 999px; box-shadow: 0 0 0 4px #525252; cursor: pointer; }
+  button:active { transform: scale(.98); }
+  button:disabled { opacity: .6; }
+  .erreur { min-height: 18px; font-size: 14px; color: #ff6b6b; }
+  .mention { margin-top: 16px; font-size: 12.5px; line-height: 1.45; color: rgba(255,255,255,.45); }
+
+  .merci { display: none; margin-top: 34px; padding: 30px 22px; border: 1px solid var(--trait); border-radius: 20px; background: var(--carte); }
+  .merci h2 { font-size: 22px; font-weight: 700; }
+  .merci p { margin-top: 8px; font-size: 15.5px; line-height: 1.45; color: var(--doux); }
+
+  footer { margin-top: 44px; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 13px; color: rgba(255,255,255,.4); }
+  footer img { width: 26px; height: 26px; border-radius: 7px; }
+  .bouton-contact { display: inline-block; margin-top: 18px; padding: 16px 28px; border-radius: 999px; background: #fff; color: #000; font-weight: 700; text-decoration: none; box-shadow: 0 0 0 4px #525252; }
+  .mention a { color: inherit; }
+</style>
+</head>
+<body>
+<main>
+  <img class="visuel" src="hero.jpg" alt="L'app Dayone : les apps qui font perdre du temps sont bloquées par un cadenas">
+
+  <h1>Moins d’écran.<br>Plus de moments réels.</h1>
+  <p class="sous-titre">Reprends le contrôle de ton temps, une journée à la fois. Dayone arrive bientôt sur iPhone.</p>
+
+  <section class="inscription" id="assistance">
+    <h2>Assistance</h2>
+    <p>Une question, un problème avec l’app ? Écris-nous, on te répond rapidement.</p>
+    <a class="bouton-contact" href="mailto:julebermon@gmail.com">julebermon@gmail.com</a>
+    <p class="mention"><a href="privacy.html">Politique de confidentialité</a></p>
+  </section>
+
+  <footer><img src="logo.png" alt="">Dayone · 2026</footer>
+</main>
+
+</body>
+</html>
