@@ -27,7 +27,7 @@
   .scene { position: relative; height: 120px; border-radius: 22px; overflow: hidden;
            background: linear-gradient(115deg, #03195b 0%, #0b2cb1 28%, #1951fc 52%, #3781fc 76%, #cbe9fd 100%);
            box-shadow: inset 0 1px 0 rgba(255,255,255,.35), inset 0 0 0 1px rgba(255,255,255,.12), 0 14px 40px rgba(25,81,252,.25); }
-  .logo { position: absolute; top: 50%; left: 18px; width: 72px; height: 72px; margin-top: -36px; border-radius: 18px;
+  .logo { position: absolute; top: 50%; left: 14px; width: 62px; height: 62px; margin-top: -31px; border-radius: 15px;
           box-shadow: 0 14px 34px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.08); }
   .nom { position: absolute; top: 128px; left: 26px; font: 700 15px Satoshi, sans-serif; letter-spacing: .2px; color: rgba(255,255,255,.88); }
   .nom span { display: block; font: 500 12.5px -apple-system, sans-serif; color: var(--doux); margin-top: 2px; }
@@ -43,8 +43,8 @@
   .graph b { display: block; font-size: 22px; font-weight: 600; letter-spacing: -.4px; }
   .graph b small { font-size: 15px; font-weight: 500; color: rgba(255,255,255,.75); }
   .graph svg { display: block; margin-top: 6px; }
-  .temps { position: absolute; top: 50%; right: 16px; display: flex; align-items: center; gap: 14px;
-           transform: translateY(-50%) scale(.46); transform-origin: right center; }
+  .temps { position: absolute; top: 46%; right: 12px; display: flex; align-items: center; gap: 12px;
+           transform: translateY(-50%) scale(.37); transform-origin: right center; }
   .temps .graph { position: relative; }
   .g1 { transform: rotate(-3deg); opacity: .8; }
   .g2 { transform: rotate(3deg); }
@@ -77,6 +77,11 @@
   footer { margin-top: 40px; display: flex; flex-direction: column; align-items: center; gap: 7px; font-size: 12.5px; color: rgba(255,255,255,.38); }
   footer a { color: rgba(255,255,255,.55); text-decoration: none; }
   footer a:hover { color: #fff; }
+  .baisse { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0 2px; }
+  .baisse svg { width: 84px; height: 54px; }
+  .baisse b { font-size: 36px; font-weight: 700; letter-spacing: -.8px; }
+  .baisse span { font-size: 20px; color: rgba(255,255,255,.8); white-space: nowrap; }
+  .toi { position: absolute; right: 16px; bottom: 9px; font-size: 11.5px; font-weight: 600; font-style: italic; color: rgba(3,25,91,.85); }
 </style>
 </head>
 <body>
@@ -84,6 +89,7 @@
   <section class="scene" aria-label="Dayone Detox fait passer ton temps d'écran de 10 h à 3 h 29">
     <img class="logo" src="logo.png" alt="Logo Dayone Detox">
 
+    <p class="toi">Ça pourrait être toi.</p>
     <div class="temps">
     <!-- Avant : semaine chargée -->
     <div class="graph g1" aria-hidden="true">
@@ -102,6 +108,13 @@
       </svg>
     </div>
 
+      <div class="baisse" aria-hidden="true">
+      <svg viewBox="0 0 46 30" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 5 L16 16 L23 10 L39 24"/><path d="M30 24 H40 V14"/>
+      </svg>
+      <b>−65 %</b>
+      <span>de temps d’écran</span>
+    </div>
     <!-- Après : journée avec Dayone -->
     <div class="graph g2" aria-hidden="true">
       <b>3h <small>29min</small></b>
