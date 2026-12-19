@@ -24,13 +24,13 @@
   main { max-width: 440px; margin: 0 auto; padding: 14px 14px 36px; }
 
   /* ——— Carte du haut ——— */
-  .scene { position: relative; height: 230px; border-radius: 28px; overflow: hidden;
+  .scene { position: relative; height: 120px; border-radius: 22px; overflow: hidden;
            background:
              radial-gradient(120% 80% at 85% 25%, rgba(111,92,255,.55), transparent 60%),
              radial-gradient(90% 70% at 10% 100%, rgba(40,120,255,.35), transparent 65%),
              linear-gradient(160deg, #1b1840 0%, #110f26 55%, #0b0a17 100%);
            box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); }
-  .logo { position: absolute; top: 50%; left: 22px; width: 118px; height: 118px; margin-top: -59px; border-radius: 27px;
+  .logo { position: absolute; top: 50%; left: 18px; width: 72px; height: 72px; margin-top: -36px; border-radius: 18px;
           box-shadow: 0 14px 34px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.08); }
   .nom { position: absolute; top: 128px; left: 26px; font: 700 15px Satoshi, sans-serif; letter-spacing: .2px; color: rgba(255,255,255,.88); }
   .nom span { display: block; font: 500 12.5px -apple-system, sans-serif; color: var(--doux); margin-top: 2px; }
@@ -46,9 +46,11 @@
   .graph b { display: block; font-size: 22px; font-weight: 600; letter-spacing: -.4px; }
   .graph b small { font-size: 15px; font-weight: 500; color: rgba(255,255,255,.75); }
   .graph svg { display: block; margin-top: 6px; }
-  .temps { position: absolute; top: 14px; right: -66px; width: 320px; height: 330px; transform: scale(.6); transform-origin: top center; }
-  .g1 { top: 0; left: 0; transform: rotate(-5deg); opacity: .8; }
-  .g2 { top: 118px; left: 70px; transform: rotate(3deg); }
+  .temps { position: absolute; top: 50%; right: 16px; display: flex; align-items: center; gap: 14px;
+           transform: translateY(-50%) scale(.46); transform-origin: right center; }
+  .temps .graph { position: relative; }
+  .g1 { transform: rotate(-3deg); opacity: .8; }
+  .g2 { transform: rotate(3deg); }
   .etiquette { position: absolute; top: 186px; right: 28px; font-size: 12px; font-weight: 600; color: #c4c2ff;
                padding: 6px 10px; border-radius: 999px; background: rgba(143,140,255,.16); box-shadow: inset 0 0 0 1px rgba(143,140,255,.3); }
 
@@ -86,13 +88,6 @@
     <img class="logo" src="logo.png" alt="Logo Dayone Detox">
 
     <div class="temps">
-    <div class="sablier" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M6 3h12M6 21h12"/><path d="M7 3c0 4 5 5.5 5 9s-5 5-5 9"/><path d="M17 3c0 4-5 5.5-5 9s5 5 5 9"/>
-        <path d="M9.5 19.5h5" stroke-width="2.6"/>
-      </svg>
-    </div>
-
     <!-- Avant : semaine chargée -->
     <div class="graph g1" aria-hidden="true">
       <b>10h <small>1m</small></b>
