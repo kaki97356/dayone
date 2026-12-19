@@ -16,7 +16,7 @@
   @font-face { font-family: Satoshi; src: url(polices/Satoshi-Bold.otf); font-weight: 700; font-display: swap; }
 
   :root { --fond: #0a0a0d; --carte: #15151b; --trait: rgba(255,255,255,.08); --doux: rgba(255,255,255,.6);
-          --accent: #8f8cff; --accent2: #5aa8ff; }
+          --vert: #a6e05a; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { background: var(--fond); }
   body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif; color: #fff;
@@ -24,18 +24,18 @@
   main { max-width: 440px; margin: 0 auto; padding: 14px 14px 36px; }
 
   /* ——— Carte du haut ——— */
-  .scene { position: relative; height: 400px; border-radius: 30px; overflow: hidden;
+  .scene { position: relative; height: 230px; border-radius: 28px; overflow: hidden;
            background:
              radial-gradient(120% 80% at 85% 25%, rgba(111,92,255,.55), transparent 60%),
              radial-gradient(90% 70% at 10% 100%, rgba(40,120,255,.35), transparent 65%),
              linear-gradient(160deg, #1b1840 0%, #110f26 55%, #0b0a17 100%);
            box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); }
-  .logo { position: absolute; top: 26px; left: 24px; width: 92px; height: 92px; border-radius: 22px;
+  .logo { position: absolute; top: 50%; left: 22px; width: 118px; height: 118px; margin-top: -59px; border-radius: 27px;
           box-shadow: 0 14px 34px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.08); }
   .nom { position: absolute; top: 128px; left: 26px; font: 700 15px Satoshi, sans-serif; letter-spacing: .2px; color: rgba(255,255,255,.88); }
   .nom span { display: block; font: 500 12.5px -apple-system, sans-serif; color: var(--doux); margin-top: 2px; }
 
-  .sablier { position: absolute; top: 30px; right: 24px; width: 54px; height: 54px; border-radius: 14px;
+  .sablier { position: absolute; top: 12px; right: 4px; z-index: 2; width: 54px; height: 54px; border-radius: 14px;
              background: linear-gradient(160deg, #7d74ff, #5b50e6); display: grid; place-items: center;
              box-shadow: 0 10px 24px rgba(70,55,220,.45); transform: rotate(6deg); }
   .sablier svg { width: 28px; height: 28px; }
@@ -46,24 +46,25 @@
   .graph b { display: block; font-size: 22px; font-weight: 600; letter-spacing: -.4px; }
   .graph b small { font-size: 15px; font-weight: 500; color: rgba(255,255,255,.75); }
   .graph svg { display: block; margin-top: 6px; }
-  .g1 { top: 168px; left: 20px; transform: rotate(-5deg); opacity: .8; }
-  .g2 { top: 248px; right: 16px; transform: rotate(3deg); }
+  .temps { position: absolute; top: 14px; right: -66px; width: 320px; height: 330px; transform: scale(.6); transform-origin: top center; }
+  .g1 { top: 0; left: 0; transform: rotate(-5deg); opacity: .8; }
+  .g2 { top: 118px; left: 70px; transform: rotate(3deg); }
   .etiquette { position: absolute; top: 186px; right: 28px; font-size: 12px; font-weight: 600; color: #c4c2ff;
                padding: 6px 10px; border-radius: 999px; background: rgba(143,140,255,.16); box-shadow: inset 0 0 0 1px rgba(143,140,255,.3); }
 
   /* ——— Texte ——— */
   .texte { padding: 30px 10px 0; text-align: center; }
   h1 { font-size: 25px; font-weight: 600; line-height: 1.22; letter-spacing: -.5px; }
-  h1 em { font-style: normal; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  h1 em { font-style: normal; color: var(--vert); }
   .sous-titre { margin-top: 12px; font-size: 15.5px; line-height: 1.5; color: var(--doux); }
 
   form { margin-top: 24px; display: flex; flex-direction: column; gap: 10px; padding: 0 4px; }
   input { width: 100%; padding: 16px 18px; font: 400 16px -apple-system, sans-serif; color: #fff; border-radius: 14px;
           border: 1px solid var(--trait); background: var(--carte); outline: none; -webkit-appearance: none; }
   input::placeholder { color: rgba(255,255,255,.38); }
-  input:focus { border-color: rgba(143,140,255,.6); box-shadow: 0 0 0 4px rgba(143,140,255,.15); }
+  input:focus { border-color: rgba(255,255,255,.35); }
   button { padding: 16px; font: 600 16px -apple-system, sans-serif; color: #0a0a0d; border: 0; border-radius: 14px; cursor: pointer;
-           background: linear-gradient(90deg, #a5a2ff, #7cc0ff); box-shadow: 0 10px 26px rgba(120,120,255,.28); }
+           background: #fff; }
   button:active { transform: scale(.985); }
   button:disabled { opacity: .6; }
   .erreur { min-height: 18px; font-size: 13.5px; color: #ff7b7b; text-align: center; }
@@ -83,8 +84,8 @@
 <main>
   <section class="scene" aria-label="Dayone Detox fait passer ton temps d'écran de 10 h à 3 h 29">
     <img class="logo" src="logo.png" alt="Logo Dayone Detox">
-    <div class="nom">Dayone Detox<span>Bientôt sur iPhone</span></div>
 
+    <div class="temps">
     <div class="sablier" aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M6 3h12M6 21h12"/><path d="M7 3c0 4 5 5.5 5 9s-5 5-5 9"/><path d="M17 3c0 4-5 5.5-5 9s5 5 5 9"/>
@@ -109,8 +110,6 @@
       </svg>
     </div>
 
-    <div class="etiquette">−65 %</div>
-
     <!-- Après : journée avec Dayone -->
     <div class="graph g2" aria-hidden="true">
       <b>3h <small>29min</small></b>
@@ -128,6 +127,7 @@
           <text x="164" y="11">60min</text><text x="164" y="37">30min</text><text x="164" y="63">0</text>
         </g>
       </svg>
+    </div>
     </div>
   </section>
 
