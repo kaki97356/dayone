@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dayone – Liste d'attente</title>
-<meta name="description" content="Moins d'écran. Plus de moments réels. Inscris-toi pour être prévenu du lancement de Dayone sur iPhone.">
+<meta name="description" content="Diminue ton temps d'écran avec Dayone Detox. Sois le premier prévenu de la sortie de l'app.">
 <meta property="og:title" content="Dayone – Liste d'attente">
 <meta property="og:description" content="Moins d'écran. Plus de moments réels. Sois prévenu du lancement de Dayone sur iPhone.">
 <meta property="og:image" content="hero.jpg">
@@ -69,24 +69,56 @@
   footer img { width: 26px; height: 26px; border-radius: 7px; }
   .bouton-contact { display: inline-block; margin-top: 18px; padding: 16px 28px; border-radius: 999px; background: #fff; color: #000; font-weight: 700; text-decoration: none; box-shadow: 0 0 0 4px #525252; }
   .mention a { color: inherit; }
+  .haut { padding-top: 64px; }
+  .logo { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 12px 30px rgba(0,0,0,.5); }
+  .haut h1 { margin-top: 26px; font-size: 32px; }
+  .inscription { margin-top: 46px; }
+  footer { flex-direction: column; gap: 8px; }
+  footer a { color: inherit; }
 </style>
 </head>
 <body>
 <main>
-  <img class="visuel" src="hero.jpg" alt="L'app Dayone : les apps qui font perdre du temps sont bloquées par un cadenas">
+  <div class="haut">
+    <img class="logo" src="logo.png" alt="Logo Dayone Detox">
+    <h1>Diminue ton temps d’écran avec Dayone Detox</h1>
+  </div>
 
-  <h1>Moins d’écran.<br>Plus de moments réels.</h1>
-  <p class="sous-titre">Reprends le contrôle de ton temps, une journée à la fois. Dayone arrive bientôt sur iPhone.</p>
-
-  <section class="inscription" id="assistance">
-    <h2>Assistance</h2>
-    <p>Une question, un problème avec l’app ? Écris-nous, on te répond rapidement.</p>
-    <a class="bouton-contact" href="mailto:julebermon@gmail.com">julebermon@gmail.com</a>
-    <p class="mention"><a href="privacy.html">Politique de confidentialité</a></p>
+  <section class="inscription" id="inscription">
+    <h2>Sois le premier à être prévenu quand l’app sortira.</h2>
+    <form id="formulaire" action="https://formspree.io/f/myeerwwl" method="POST">
+      <input type="email" name="email" placeholder="Ton adresse courriel" required autocomplete="email">
+      <input type="hidden" name="_subject" value="Dayone – nouvelle inscription à la liste d'attente">
+      <input type="hidden" name="source" value="Liste d'attente (site)">
+      <button type="submit">Me prévenir</button>
+      <p class="erreur" id="erreur"></p>
+    </form>
   </section>
 
-  <footer><img src="logo.png" alt="">Dayone · 2026</footer>
+  <section class="merci" id="merci">
+    <h2>C’est noté ✓</h2>
+    <p>On t’écrit dès que Dayone Detox sort sur l’App Store.</p>
+  </section>
+
+  <footer id="assistance">
+    <span><a href="privacy.html">Politique de confidentialité</a></span>
+    <span>Assistance : <a href="mailto:julebermon@gmail.com">julebermon@gmail.com</a></span>
+    <span>Dayone · 2026</span>
+  </footer>
 </main>
 
+<script>
+  const f = document.getElementById('formulaire'), err = document.getElementById('erreur');
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const b = f.querySelector('button'); b.disabled = true; err.textContent = '';
+    try {
+      const r = await fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } });
+      if (!r.ok) throw 0;
+      document.getElementById('inscription').style.display = 'none';
+      document.getElementById('merci').style.display = 'block';
+    } catch { err.textContent = 'Oups, ça n’a pas marché. Réessaie dans un instant.'; b.disabled = false; }
+  });
+</script>
 </body>
 </html>
